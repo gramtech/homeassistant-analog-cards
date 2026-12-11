@@ -192,11 +192,23 @@ configuration options in full.
 
 ### HACS (recommended)
 
-1. In HACS, go to **Frontend** → the **⋮** menu → **Custom repositories**.
-2. Add this repository URL with category **Lovelace**.
-3. Install **Analog Cards** and add the resource when prompted. This installs
-   `dist/analog-cards.js` — a single combined bundle that registers every
-   card above, so one Lovelace resource gives you the whole family.
+1. Open **HACS** from the Home Assistant sidebar, then select **⋮** →
+   **Custom repositories**.
+2. Enter `https://github.com/gramtech/homeassistant-analog-cards` as the repository
+   URL, choose **Dashboard** as the category, and click **Add**.
+3. Back in HACS, search for **Awesome Analogue Cards**. Open it, click
+   **Download**, and confirm. Adding the repository only adds it to the list;
+   downloading it installs all the cards in one JavaScript bundle.
+
+If you manage dashboard resources through the Home Assistant UI, HACS adds
+the JavaScript resource automatically. There is no separate prompt.
+If you use `lovelace.resource_mode: yaml` instead, add the following entry to
+your existing `lovelace.resources` list if it isn't already there:
+
+```yaml
+- url: /hacsfiles/homeassistant-analog-cards/analog-cards.js
+  type: module
+```
 
 ### Manual
 
